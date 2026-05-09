@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>講義ノートAI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="header">
+      <h1 class="header-title">講義ノートAI</h1>
+      <button id="settingsBtn" class="icon-btn" aria-label="APIキー設定" title="APIキー設定">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </header>
+
+    <section class="input-section">
+      <div class="field">
+        <label class="field-label" for="lectureName">講義名（任意）</label>
+        <input type="text" id="lectureName" class="text-input" placeholder="例: 経済学入門 第5回">
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="audioFile">音声ファイル</label>
+        <input type="file" id="audioFile" accept="audio/*" class="file-input">
+        <label for="audioFile" class="file-label">ファイルを選択</label>
+        <div id="fileInfo" class="file-info" hidden></div>
+      </div>
+
+      <button id="executeBtn" class="primary-btn" disabled>実行</button>
+    </section>
+
+    <section id="statusSection" class="status-section" hidden>
+      <div class="spinner"></div>
+      <p id="statusText" class="status-text">処理を開始しています...</p>
+    </section>
+
+    <section id="resultSection" class="result-section" hidden>
+      <div class="result-card">
+        <div class="result-header">
+          <h2 class="result-title">文字起こし</h2>
+          <button class="copy-btn" data-target="transcriptionText">コピー</button>
+        </div>
+        <div id="transcriptionText" class="result-body"></div>
+      </div>
+
+      <div class="result-card">
+        <div class="result-header">
+          <h2 class="result-title">要約</h2>
+          <button class="copy-btn" data-target="summaryText">コピー</button>
+        </div>
+        <div id="summaryText" class="result-body"></div>
+      </div>
+
+      <div class="result-card">
+        <div class="result-header">
+          <h2 class="result-title">要点</h2>
+          <button class="copy-btn" data-target="keypointsText">コピー</button>
+        </div>
+        <div id="keypointsText" class="result-body"></div>
+      </div>
+    </section>
+
+    <section class="save-settings">
+      <button id="changeFolderBtn" class="secondary-btn">保存先フォルダを変更</button>
+      <p id="folderPath" class="folder-path"></p>
+    </section>
+
+    <footer class="notice">
+      個人情報・機密を含む音声はアップロードしないでください。講義の短いサンプルでお試しください。
+    </footer>
+  </div>
+
+  <!-- APIキー設定モーダル -->
+  <div id="modal" class="modal-overlay" hidden>
+    <div class="modal">
+      <h2 class="modal-title">APIキー設定</h2>
+      <p class="modal-desc">Google AI StudioでGemini APIキーを取得し、入力してください。キーはこの端末内にのみ保存されます。</p>
+      <div class="field">
+        <label class="field-label" for="apiKeyInput">APIキー</label>
+        <input type="password" id="apiKeyInput" class="text-input" placeholder="AIza...">
+      </div>
+      <div class="modal-actions">
+        <button id="saveKeyBtn" class="primary-btn">保存</button>
+        <button id="deleteKeyBtn" class="secondary-btn">削除</button>
+        <button id="closeModalBtn" class="secondary-btn">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="errorToast" class="toast" hidden></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
